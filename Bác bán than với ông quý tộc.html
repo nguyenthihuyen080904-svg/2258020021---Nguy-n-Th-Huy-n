@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương 1: Những Tấm Lòng Cao Cả (TTS)</title>
+    <!-- Tải Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Thiết lập cấu hình Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'page-bg': 'var(--bg-color, #f9f7f4)',
+                        'page-text': 'var(--text-color, #3e3e3e)',
+                        'page-primary': 'var(--primary-color, #8b4513)',
+                        'highlight': 'var(--highlight-color, #f0e68c)', // Màu vàng nhạt để highlight
+                    },
+                    fontFamily: {
+                        'sans': ['"Inter"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        'serif': ['"Georgia"', '"Times New Roman"', 'serif'],
+                        'mono': ['"Courier New"', 'monospace'],
+                    },
+                    fontSize: {
+                        'base': 'var(--base-font-size, 18px)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* CSS Variables & Theme Definitions */
+        :root {
+            --bg-color: #f9f7f4; 
+            --text-color: #3e3e3e;
+            --primary-color: #8b4513; 
+            --highlight-color: #f0e68c; 
+            --base-font-size: 18px;
+            --line-height: 1.8; 
+            --font-family: Georgia, "Times New Roman", serif;
+            scroll-behavior: smooth;
+        }
+
+        .theme-dark {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --primary-color: #f7a049;
+            --highlight-color: #3b3b00; /* Darker highlight */
+        }
+        .theme-light {
+            --bg-color: #ffffff;
+            --text-color: #1f2937;
+            --primary-color: #0d47a1;
+            --highlight-color: #add8e6; /* Light blue highlight */
+        }
+        .theme-sepia {
+            --bg-color: #f9f7f4;
+            --text-color: #3e3e3e;
+            --primary-color: #8b4513;
+            --highlight-color: #f0e68c; 
+        }
+
+        /* Base Styles */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-size: var(--base-font-size);
+            line-height: var(--line-height);
+            font-family: var(--font-family);
+            transition: background-color 0.3s, color 0.3s, font-size 0.3s;
+        }
+
+        /* Layout */
+        .content-area {
+            margin-left: 280px; 
+            padding: 3rem 2rem;
+            max-width: 800px; 
+            margin-right: auto;
+            /* Margin để chừa chỗ cho TTS control bar */
+            padding-bottom: 8rem; 
+        }
+
+        /* Typography Formatting */
+        .chapter-heading {
+            font-size: 2.5rem; 
+            margin-top: 4rem;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            text-align: center;
+        }
+        .section-heading {
+            font-size: 1.75rem; 
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            border-left: 5px solid var(--primary-color);
+            padding-left: 1rem;
+        }
+        
+        p {
+            text-align: justify;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Highlighting for Auto-Read */
+        .reading-highlight {
+            background-color: var(--highlight-color);
+            border-radius: 4px;
+            padding: 2px 4px;
+            transition: background-color 0.3s;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .sidebar {
+                /* Đảm bảo sidebar lấp đầy màn hình khi mở */
+                transform: translateX(-100%);
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 80%; /* Chiếm 80% màn hình trên mobile */
+                height: 100%;
+                z-index: 50;
+                padding-top: 1rem;
+            }
+            .content-area {
+                margin-left: 0;
+                padding: 1rem;
+                padding-bottom: 8rem; /* Giữ padding cho TTS bar */
+            }
+            #toggleSidebar {
+                display: block;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+        }
+        .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #1e40af; /* Xanh dương */
+      padding: 10px 10px;
+      color: rgb(5, 22, 200);
+    }
+
+    /* Logo bên trái */
+    .navbar .logo {
+      font-size: 20px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: rgb(255, 255, 255);
+    }
+    </style>
+</head>
+<body class="theme-sepia font-serif transition-all duration-300">
+<div class="navbar">
+    <!-- Logo -->
+    <a href="Mục lục.html" class="logo">
+      <i class="fa-solid fa-book-open font-size-50px"></i> Flipflop</a>
+</div>
+    <!-- Thanh công cụ (Theme, Font) -->
+    <div id="reader-tools" 
+         class="fixed top-20 right-10 p-2 lg:p-4 bg-gray-100/90 dark:bg-gray-800/90 
+                backdrop-blur-sm z-40 rounded-bl-xl shadow-lg flex flex-wrap gap-2 
+                text-sm hidden text-left">
+        
+        <!-- Theme Controls -->
+        <div class="flex items-center space-x-2 border-r pr-2">
+            <span class="text-xs font-semibold hidden sm:inline">Theme:</span>
+            <button onclick="setTheme('light')" class="w-6 h-6 rounded-full border border-gray-300 bg-white hover:ring-2 ring-page-primary" title="Sáng"></button>
+            <button onclick="setTheme('sepia')" class="w-6 h-6 rounded-full border border-gray-300 bg-[#f9f7f4] hover:ring-2 ring-page-primary" title="Nâu cổ điển"></button>
+            <button onclick="setTheme('dark')" class="w-6 h-6 rounded-full border border-gray-300 bg-gray-900 hover:ring-2 ring-page-primary" title="Tối"></button>
+            
+        </div>
+
+        <!-- Font Size Controls -->
+        <div class="flex items-center space-x-1 border-r pr-2">
+            <span class="text-xs font-semibold hidden sm:inline">Cỡ chữ:</span>
+            <button onclick="changeFontSize(-1)" class="p-1 rounded bg-page-primary text-white text-xs font-bold hover:opacity-80 transition">A-</button>
+            <button onclick="changeFontSize(1)" class="p-1 rounded bg-page-primary text-white text-base font-bold hover:opacity-80 transition">A+</button>
+        </div>
+
+        <!-- Font Style Controls -->
+        <div class="flex items-center space-x-1 pr-2">
+            <span class="text-xs font-semibold hidden sm:inline">Font:</span>
+            <button onclick="setFontFamily('serif')" class="py-1 px-2 rounded bg-gray-300 text-gray-800 hover:bg-page-primary hover:text-white transition duration-150 font-serif text-sm">Serif</button>
+            <button onclick="setFontFamily('sans')" class="py-1 px-2 rounded bg-gray-300 text-gray-800 hover:bg-page-primary hover:text-white transition duration-150 font-sans text-sm">Sans</button>
+        </div>
+        <button onclick="toggleFullscreen()" class="p-2 rounded-lg bg-gray-600 text-white hover:opacity-80 transition duration-150 relative">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-5v4m0 0h-4m4 0l-5-5m0 16v-4m0 4h-4m4 0l-5-5m0-11v4m0-4h-4m4 0l-5 5"></path></svg>
+            <span class="tooltip hidden lg:block"></span>
+        </button>
+    </div>
+
+    <!-- Nút Menu để bật / tắt thanh công cụ -->
+    <button id="menu-toggle-btn" 
+            class="fixed top-20 right-3 p-2 rounded-lg bg-page-primary text-white hover:opacity-80 transition duration-150 z-50">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+    </button> 
+
+    <!-- Vùng Nội dung Chính -->
+    <main class="content-area" id="main-content">
+        <!-- Message Box for loading/errors -->
+        <div id="message-box" class="fixed top-20 right-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded-lg shadow-xl hidden z-50 transition-all duration-300"></div>
+        <div id="loading-indicator" class="fixed top-20 right-4 p-3 bg-blue-100 border border-blue-400 text-blue-700 rounded-lg shadow-xl hidden z-50 transition-all duration-300">
+            Đang tải âm thanh... Vui lòng đợi.
+        </div>
+        
+        <!-- Thanh chuyển chương -->
+         <div class="flex justify-center items-center gap-4 bg-gray-100/50 py-4 rounded-xl mb-6">
+        <button id="prevChapterBtn"
+class="px-4 py-2 bg-white border border-gray-300 rounded hover:bg-gray-200 transition text-gray-800 shadow">
+    ←
+</button>
+            <div class="relative inline-block text-left">
+                <button id="dropdownButton" 
+                        onclick="toggleDropdown()" 
+                        class="px-6 py-2 bg-page-primary text-white font-medium rounded shadow-md hover:bg-page-primary/90 transition">
+                    Mục lục  ▼
+                </button>
+                <div id="dropdownMenu"
+    class="hidden absolute left-1/2 -translate-x-1/2 mt-2 w-60 bg-white border border-gray-200 rounded shadow-lg z-10 max-h-64 overflow-y-auto">
+
+                    <h3><strong>THÁNG MƯỜI</strong></h3>
+                    <a href="Ngày khai trường.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Ngày khai trường</a>
+<a href="Thầy giáo mới.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Thầy giáo mới</a>
+<a href="Một tai nạn.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Một tai nạn</a>
+<a href="Cậu bé miền Nam.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Cậu bé miền Nam</a>
+<a href="Các bạn học của tôi.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Các bạn học của tôi</a>
+<br>
+<h3><strong>THÁNG MƯỜI MỘT</strong></h3>
+<a href="Cậu bé nạo ống khói.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Cậu bé nạo ống khói</a>
+<a href="Bạn Garrone của tôi.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Bạn Garrone của tôi</a>
+<a href="Bác bán than với ông quý tộc.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Bác bán than với ông quý tộc</a>
+<a href="Mẹ tôi (thư của bố).html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Mẹ tôi (thư của bố)</a>
+<a href="Cô giáo của em trai tôi.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Cô giáo của em trai tôi</a>
+                </div>
+            </div>
+            <button id="nextChapterBtn"
+    class="px-4 py-2 bg-white border border-gray-300 rounded hover:bg-gray-200 transition text-gray-800 shadow">
+    →
+</button>
+        </div>
+    </div>
+       <section id="cover" class="h-96 flex flex-col justify-center items-center text-center p-8 bg-page-bg rounded-xl shadow-2xl mb-12 border-4 border-page-primary/50">
+            <h1 class="text-5xl font-black mb-6 leading-tight text-page-text color-green"> <span class="text-green-600">THÁNG MƯỜI MỘT</span></h1>
+            <H2 class="text-3xl font-black mb-6 leading-tight text-page-text"><span class="text-green-600">Bác bán than với ông quý tộc</span></H2>
+            <p class="text-xl italic border-t pt-4 mt-8 border-page-primary/50 text-page-text">Nối tiếp dòng chảy tình người ấm áp</p>
+        </section>
+
+        <p>Thứ năm, ngày mồng 10</p>
+<p>Sáng nay cô giáo Đencati lại chơi, cha tôi nhận thấy tôi đã nói một câu vô lễ với mẹ tôi. Vì thế cha tôi răn tôi bằng lá thơ sau này, đọc rất cảm động.</p>
+<p><br/></p>
+<p>“Trước mặt cô giáo của em con, con đã tỏ ra vô lễ với mẹ con. Enricô ơi! Lần sau không được thế nữa! Thái độ hỗn hào của con đã xuyên thấu trái tim cha như một mũi dao. Cha còn nhớ mấy năm trước đây, mẹ con đã thức suốt đêm ở cạnh giường con, nghe hơi con thở, mẹ con đã lo lắng võ người và mỗi khi nghĩ đến nỗi phải “bỏ” con thì lại sụt sùi. Con ơi! Con nên nghĩ đến những lúc ấy và không nên tệ với mẹ con, một người mẹ sẽ sẵn lòng đem một năm hạnh phúc của mình để chuộc một giờ đau đớn cho con, một người mẹ sẽ vui lòng đi ăn xin để nuôi con và sẵn lòng hy sinh tính mệnh để cứu con sống! Con ơi! Trong đời con, con sẽ có những ngày buồn rầu, thảm đạm, nhưng cái ngày buồn thảm nhất, chính là ngày con mất mẹ con.</p>
+<p><br/></p>
+<p>Rồi đây, con sẽ trưởng thành, những cuộc phấn đấu sẽ rèn con nên người mạnh mẽ. Con sẽ không bao giờ quên được hình ảnh mẹ con và con sẽ ước gì lại được nghe thấy tiếng êm ái và trông thấy nét mặt hiền từ của mẹ con, ví dù lớn đến mực nào, khoẻ đến mực nào, con vẫn thấy là một đứa trẻ chơ vơ và yếu đuối. Con sẽ hồi tưởng lại những lúc đã làm cho mẹ con phải mếch lòng mà con buồn. Lòng hối hận sẽ cắn rứt con. Hình ảnh dịu dàng và từ ái của mẹ con sẽ làm cho con thêm rầu rĩ. Con nên nhớ rằng lòng hiếu thảo là một bổn phận thiêng liêng của con người. Kẻ nào giày xéo lên chữ hiếu là kẻ khốn nạn. Quân giết người nếu biết tôn kính cha mẹ, cũng còn một điểm thành thực trong tâm ; con người dù sang trọng tuyệt vời, nếu làm rầu lòng mẹ, xúc phạm đến mẹ, cũng là kẻ không có nhân cách.</p>
+<p><br/></p>
+<p>Enricô ơi! Con van mẹ con đi, để mẹ con hôn con cho cái hôn ấy xoá sách vết vô ơn ở trên trán con. Con ơi! Lòng cha vẫn yêu con, vì con là mối hy vọng quý báu nhất đời của cha, nhưng cha thà không con còn hơn là có đứa con ở bạc với mẹ!”</p>
+<p><br/></p>
+<p>Cha con.</p>
+         <div class="flex justify-center items-center gap-6 bg-gray-100/50 py-4 rounded-xl mt-12 mb-6">
+         <button id="prevChapterBtnBottom"
+class="px-4 py-2 bg-white border border-gray-300 rounded hover:bg-gray-200 transition text-gray-800 shadow">
+    ←
+</button>
+            <div class="relative inline-block text-left">
+               <button id="dropdownButtonBottom"
+class="px-6 py-2 bg-page-primary text-white font-medium rounded shadow-md hover:bg-page-primary/90 transition">
+    Mục lục  ▼
+</button>
+
+                <div id="dropdownMenuBottom"
+    class="hidden absolute left-1/2 -translate-x-1/2 bottom-full mb-2 w-60 bg-white border border-gray-200 rounded shadow-lg z-10 max-h-64 overflow-y-auto">
+
+                    <h3><strong>THÁNG MƯỜI</strong></h3>
+                    <a href="Ngày khai trường.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Ngày khai trường</a>
+<a href="Thầy giáo mới.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Thầy giáo mới</a>
+<a href="Một tai nạn.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Một tai nạn</a>
+<a href="Cậu bé miền Nam.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Cậu bé miền Nam</a>
+<a href="Các bạn học của tôi.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Các bạn học của tôi</a>
+<br>
+<h3><strong>THÁNG MƯỜI MỘT</strong></h3>
+<a href="Cậu bé nạo ống khói.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Cậu bé nạo ống khói</a>
+<a href="Bạn Garrone của tôi.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Bạn Garrone của tôi</a>
+<a href="Bác bán than với ông quý tộc.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Bác bán than với ông quý tộc</a>
+<a href="Mẹ tôi (thư của bố).html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Mẹ tôi (thư của bố)</a>
+<a href="Cô giáo của em trai tôi.html" class="chapter-link block px-4 py-2 hover:bg-gray-100">Cô giáo của em trai tôi</a>
+                </div>
+            </div>
+            
+<button id="nextChapterBtnBottom"
+class="px-4 py-2 bg-white border border-gray-300 rounded hover:bg-gray-200 transition text-gray-800 shadow">
+    →
+</button>
+
+        </div>
+    </div>
+    </main>
+     
+    <!-- TTS Controls -->
+    <div id="tts-controls" class="fixed bottom-0 left-0 right-0 p-3 bg-gray-200/95 dark:bg-gray-800/95 backdrop-blur-sm z-50 shadow-2xl flex justify-center items-center space-x-4 border-t border-gray-300">
+        <button id="stop-btn" onclick="stopReading()" class="p-3 rounded-full bg-red-600 text-white shadow-md hover:bg-red-700 transition" title="Dừng đọc">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6"></path></svg>
+        </button>
+
+        <button id="play-btn" onclick="toggleReading()" class="p-4 rounded-full bg-blue-600 text-white shadow-xl hover:bg-blue-700 transition" title="Bắt đầu/Tiếp tục đọc">
+            <!-- Play/Loading Icon -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </button>
+
+        <button id="pause-btn" onclick="pauseReading()" class="p-4 rounded-full bg-yellow-500 text-white shadow-xl hover:bg-yellow-600 transition hidden" title="Tạm dừng đọc">
+            <!-- Pause Icon (Initially hidden) -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </button>
+
+        <!-- Music Toggle Button -->
+<button id="music-btn" onclick="toggleMusic()" class="p-4 rounded-full bg-green-600 text-white shadow-xl hover:bg-purple-700 transition" title="Bật/Tắt nhạc nền">
+    🎵
+</button>
+
+        <!-- Voice Selection -->
+        <div class="relative">
+            <select id="voice-select" onchange="changeVoice(this.value)" class="appearance-none bg-white border border-gray-300 text-gray-700 py-2 pl-3 pr-10 rounded-lg shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm">
+                <!-- Options populated by JS -->
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+                <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"/></svg>
+            </div>
+        </div>
+    </div>
+
+<audio id="background-music" loop>
+    <source src="iLoveYt.net_YouTube_Nhac-Doc-Sach-Nhe-Nhang-Giup-Thu-Gian-Ta_Media_I8eDaLna8-M_006_48k.m4a" type="audio/mpeg">
+    Trình duyệt của bạn không hỗ trợ thẻ audio.
+</audio>
+
+
+    <!-- Nút Dịch chuyển về đầu trang -->
+    <button id="scroll-to-top" onclick="scrollToTop()" class="fixed bottom-16 right-6 p-4 rounded-full bg-page-primary text-white shadow-lg hover:bg-page-primary/80 transition-opacity duration-300 opacity-0 z-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <script>
+         const bgMusic = document.getElementById('background-music');
+const musicBtn = document.getElementById('music-btn');
+
+function toggleMusic() {
+    if (bgMusic.paused) {
+        bgMusic.play();
+        musicBtn.classList.remove('bg-purple-600');
+        musicBtn.classList.add('bg-purple-400'); // đổi màu khi đang phát
+    } else {
+        bgMusic.pause();
+        musicBtn.classList.remove('bg-purple-400');
+        musicBtn.classList.add('bg-purple-600'); // màu mặc định khi tắt
+    }
+}
+
+// Tùy chọn: giảm nhạc khi TTS đọc
+function reduceMusicDuringTTS(isReading) {
+    bgMusic.volume = isReading ? 0.1 : 0.2; // giảm âm lượng khi đọc
+}
+function toggleReading() {
+    // ... code TTS
+    reduceMusicDuringTTS(true); // giảm nhạc khi đọc
+}
+
+function pauseReading() {
+    // ... code TTS
+    reduceMusicDuringTTS(false); // trả âm lượng nhạc về bình thường
+}
+        // =============== DROPDOWN BOTTOM ===============
+document.getElementById("dropdownButtonBottom")?.addEventListener("click", () => {
+    document.getElementById("dropdownMenuBottom")?.classList.toggle("hidden");
+});
+
+
+        // ==========================
+// AUTO PREVIOUS CHAPTER
+// ==========================
+
+document.getElementById("prevChapterBtn")?.addEventListener("click", () => {
+
+    const links = Array.from(document.querySelectorAll(".chapter-link"));
+    const currentUrl = decodeURIComponent(window.location.href.toLowerCase());
+
+    let currentIndex = links.findIndex(link => {
+        const href = link.getAttribute("href")?.toLowerCase();
+        return currentUrl.endsWith(href);
+    });
+
+    if (currentIndex === -1) {
+        currentIndex = links.findIndex(link => {
+            const href = link.getAttribute("href")?.toLowerCase();
+            return currentUrl.includes(href);
+        });
+    }
+
+    console.log("Prev match index:", currentIndex);
+
+    if (currentIndex > 0) {
+
+        if (typeof saveReaderState === "function") {
+            saveReaderState();
+        }
+        
+        window.location.href = links[currentIndex - 1].getAttribute("href");
+    } 
+    else {
+        alert("Bạn đang ở chương đầu!");
+    }
+});
+// ==========================
+// AUTO NEXT BOTTOM
+// ==========================
+document.getElementById("nextChapterBtnBottom")?.addEventListener("click", () => {
+    document.getElementById("nextChapterBtn")?.click();
+});
+
+// ==========================
+// AUTO PREV BOTTOM
+// ==========================
+document.getElementById("prevChapterBtnBottom")?.addEventListener("click", () => {
+    document.getElementById("prevChapterBtn")?.click();
+});
+
+
+document.querySelectorAll(".chapter-link").forEach(link => {
+    if (window.location.pathname.includes(link.getAttribute("href"))) {
+        link.classList.add("font-bold", "text-page-primary");
+    }
+});
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    displayMessage(`Lỗi: Không thể kích hoạt toàn màn hình. ${err.message}`, 'error');
+                });
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+            }
+        }
+        // --- CẤU HÌNH VÀ BIẾN TOÀN CỤC ---
+        const API_KEY = ""; // Bắt buộc phải để trống
+        const AUDIO_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=";
+        
+        // Cấu hình giọng đọc (Ưu tiên giọng đọc rõ ràng, trang trọng cho sách)
+        const VOICE_LIST = [
+            { name: "Kore (Rõ ràng)", value: "Kore" },
+            { name: "Puck (Vui vẻ)", value: "Puck" },
+            { name: "Charon (Thông tin)", value: "Charon" },
+            { name: "Zephyr (Sáng sủa)", value: "Zephyr" }
+        ];
+        let VOICE_NAME = localStorage.getItem('ttsVoice') || "Kore"; 
+
+        // State variables
+        let isReading = false;
+        let isPaused = false;
+        let readingQueue = [];
+        let currentParagraphIndex = 0;
+        let sections = [];
+        let audioContext = null;
+        let currentAudio = null; // Biến lưu trữ đối tượng Audio HTML5 hiện tại
+
+        let currentFontSize = parseFloat(localStorage.getItem('ebookFontSize')) || 18;
+        const FONT_SIZE_STEP = 2;
+        const FONT_SIZE_MIN = 14;
+        const FONT_SIZE_MAX = 28;
+        
+        // --- UTILITY UI FUNCTIONS ---
+
+        function setTheme(theme) {
+            document.body.className = `theme-${theme} ${theme === 'light' || theme === 'sepia' ? 'text-gray-800' : 'text-gray-200'} font-${localStorage.getItem('ebookFontFamily') || 'serif'} transition-all duration-300`;
+            localStorage.setItem('ebookTheme', theme);
+        }
+
+        function changeFontSize(step) {
+            currentFontSize = Math.min(Math.max(currentFontSize + step * FONT_SIZE_STEP, FONT_SIZE_MIN), FONT_SIZE_MAX);
+            document.documentElement.style.setProperty('--base-font-size', `${currentFontSize}px`);
+            localStorage.setItem('ebookFontSize', currentFontSize);
+        }
+
+        function setFontFamily(font) {
+            document.body.classList.remove('font-serif', 'font-sans');
+            document.body.classList.add(`font-${font}`);
+            document.documentElement.style.setProperty('--font-family', font === 'serif' ? 'Georgia, "Times New Roman", serif' : 'Inter, ui-sans-serif, system-ui, sans-serif');
+            localStorage.setItem('ebookFontFamily', font);
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleScroll() {
+            const btn = document.getElementById('scroll-to-top');
+            if (window.scrollY > 300) {
+                btn.classList.remove('opacity-0');
+                btn.classList.add('opacity-100');
+            } else {
+                btn.classList.remove('opacity-100');
+                btn.classList.add('opacity-0');
+            }
+        }
+
+        // --- TTS UTILITY FUNCTIONS ---
+
+        // Chuyển base64 thành ArrayBuffer
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        // Chuyển PCM data thành WAV Blob
+        function pcmToWav(pcm16, sampleRate) {
+            const numChannels = 1;
+            const bytesPerSample = 2;
+            const buffer = new ArrayBuffer(44 + pcm16.length * bytesPerSample);
+            const view = new DataView(buffer);
+            let offset = 0;
+
+            /* RIFF identifier */
+            writeString(view, offset, 'RIFF'); offset += 4;
+            /* file length */
+            view.setUint32(offset, 36 + pcm16.length * bytesPerSample, true); offset += 4;
+            /* RIFF type */
+            writeString(view, offset, 'WAVE'); offset += 4;
+            /* format chunk identifier */
+            writeString(view, offset, 'fmt '); offset += 4;
+            /* format chunk length */
+            view.setUint32(offset, 16, true); offset += 4;
+            /* sample format (1 for PCM) */
+            view.setUint16(offset, 1, true); offset += 2;
+            /* number of channels */
+            view.setUint16(offset, numChannels, true); offset += 2;
+            /* sample rate */
+            view.setUint32(offset, sampleRate, true); offset += 4;
+            /* byte rate (sample rate * num channels * bytes per sample) */
+            view.setUint32(offset, sampleRate * numChannels * bytesPerSample, true); offset += 4;
+            /* block align (num channels * bytes per sample) */
+            view.setUint16(offset, numChannels * bytesPerSample, true); offset += 2;
+            /* bits per sample */
+            view.setUint16(offset, 16, true); offset += 2;
+            /* data chunk identifier */
+            writeString(view, offset, 'data'); offset += 4;
+            /* data chunk length */
+            view.setUint32(offset, pcm16.length * bytesPerSample, true); offset += 4;
+
+            // Viết dữ liệu PCM (Int16)
+            for (let i = 0; i < pcm16.length; i++, offset += 2) {
+                view.setInt16(offset, pcm16[i], true);
+            }
+
+            return new Blob([view], { type: 'audio/wav' });
+        }
+
+        function writeString(view, offset, string) {
+            for (let i = 0; i < string.length; i++) {
+                view.setUint8(offset + i, string.charCodeAt(i));
+            }
+        }
+
+        function changeVoice(voiceName) {
+            VOICE_NAME = voiceName;
+            localStorage.setItem('ttsVoice', voiceName);
+            displayMessage(`Đã chuyển giọng đọc sang ${VOICE_LIST.find(v => v.value === voiceName)?.name || voiceName}. Vui lòng nhấn Play để áp dụng.`, 'info');
+            stopReading(); // Dừng để người dùng bắt đầu lại
+        }
+
+        function populateVoiceSelect() {
+            const select = document.getElementById('voice-select');
+            VOICE_LIST.forEach(voice => {
+                const option = document.createElement('option');
+                option.value = voice.value;
+                option.textContent = voice.name;
+                if (voice.value === VOICE_NAME) {
+                    option.selected = true;
+                }
+                select.appendChild(option);
+            });
+        }
+
+        // --- TTS CORE LOGIC ---
+
+        function updateReadingState(playing, loading = false) {
+            const playBtn = document.getElementById('play-btn');
+            const pauseBtn = document.getElementById('pause-btn');
+            const loadingIndicator = document.getElementById('loading-indicator');
+
+            isReading = playing;
+            isPaused =!playing &&!loading;
+
+            playBtn.classList.toggle('hidden', playing || loading);
+            pauseBtn.classList.toggle('hidden',!playing || loading);
+            loadingIndicator.classList.toggle('hidden',!loading);
+
+            // Cập nhật biểu tượng Play/Loading
+            if (loading) {
+                playBtn.innerHTML = '<svg class="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
+                playBtn.classList.remove('hidden'); // Hiển thị nút Play dưới dạng Loading
+            } else if (playing) {
+                // Đã chuyển sang nút Pause
+            } else {
+                playBtn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+            }
+        }
+
+        // Tạo queue từ tất cả các đoạn văn
+        function initializeReadingQueue() {
+            sections = document.querySelectorAll('.reader-section');
+            readingQueue = [];
+            
+            sections.forEach(section => {
+                const sectionId = section.id;
+                const paragraphs = section.querySelectorAll('p');
+                paragraphs.forEach(paragraph => {
+                    // Chỉ thêm đoạn văn có nội dung (không phải thẻ <br/>)
+                    if (paragraph.textContent.trim()) {
+                        readingQueue.push({
+                            id: paragraph.id,
+                            text: paragraph.textContent.trim(),
+                            sectionId: sectionId
+                        });
+                    }
+                });
+            });
+            // Reset indexes
+            currentParagraphIndex = 0;
+            if (currentAudio) {
+                currentAudio.pause(); // Dừng nếu đang phát dở
+            }
+        }
+
+        // Lấy đoạn văn tiếp theo
+        function getNextPart() {
+            if (currentParagraphIndex < readingQueue.length) {
+                const part = readingQueue[currentParagraphIndex];
+                currentParagraphIndex++;
+                return part;
+            }
+            return null;
+        }
+        
+        // Cập nhật trạng thái highlight và scroll
+        function updateHighlight(elementId, clear = false) {
+            // Xóa highlight cũ
+            document.querySelectorAll('.reading-highlight').forEach(el => {
+                el.classList.remove('reading-highlight');
+            });
+            
+            if (elementId &&!clear) {
+                const element = document.getElementById(elementId);
+                if (element) {
+                    element.classList.add('reading-highlight');
+                    // Cuộn đến đoạn văn đang đọc
+                    if (element.scrollIntoView) {
+                        element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            }
+        }
+
+        // Gọi API TTS để đọc đoạn văn
+        async function readText(textToRead, elementId, retry = 0) {
+            if (!isReading || isPaused) return;
+
+            // Xử lý trường hợp đoạn văn trống hoặc chỉ có ký tự đặc biệt
+            if (!textToRead || textToRead.length < 5) {
+                readNextPart();
+                return;
+            }
+
+            updateReadingState(false, true); // Loading state
+
+            const payload = {
+                contents: [{
+                    parts: [{ text: textToRead }]
+                }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: VOICE_NAME }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            const url = `${AUDIO_API_URL}${API_KEY}`;
+            const maxRetries = 3;
+            const delay = Math.pow(2, retry) * 1000;
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                const part = result?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType;
+
+                if (audioData && mimeType && mimeType.startsWith("audio/")) {
+                    updateHighlight(elementId); // Highlight đoạn văn khi đã có dữ liệu audio
+
+                    // Trích xuất sample rate từ mimeType (ví dụ: audio/L16; rate=24000)
+                    const rateMatch = mimeType.match(/rate=(\d+)/);
+                    const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000; 
+
+                    // Xử lý Audio
+                    const pcmData = base64ToArrayBuffer(audioData);
+                    const pcm16 = new Int16Array(pcmData);
+                    const wavBlob = pcmToWav(pcm16, sampleRate);
+                    const audioUrl = URL.createObjectURL(wavBlob);
+
+                    if (currentAudio) {
+                        currentAudio.pause();
+                        URL.revokeObjectURL(currentAudio.src);
+                    }
+                    
+                    currentAudio = new Audio(audioUrl);
+                    
+                    currentAudio.onended = () => {
+                        URL.revokeObjectURL(audioUrl);
+                        if (isReading) {
+                            readNextPart(); // Tự động đọc phần tiếp theo
+                        } else {
+                            stopReading(); // Dừng nếu người dùng đã nhấn dừng
+                        }
+                    };
+
+                    updateReadingState(true, false); // Playing state
+                    currentAudio.play().catch(e => {
+                        displayMessage("Lỗi phát âm thanh. Có thể trình duyệt yêu cầu tương tác người dùng trước (nhấp chuột bất kỳ đâu trên trang).", 'error');
+                        stopReading();
+                    });
+
+                } else {
+                    throw new Error("Dữ liệu audio không hợp lệ từ API.");
+                }
+
+            } catch (error) {
+                console.error("Lỗi TTS:", error);
+                if (retry < maxRetries) {
+                    console.log(`Thử lại sau ${delay}ms...`);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    readText(textToRead, elementId, retry + 1);
+                } else {
+                    displayMessage(`Không thể tạo âm thanh cho: "${textToRead.substring(0, 50)}...". Đã đạt giới hạn thử lại.`, 'error');
+                    updateReadingState(false, false);
+                    stopReading();
+                }
+            }
+        }
+
+        // Đọc đoạn văn tiếp theo trong Queue
+        function readNextPart() {
+            const nextPart = getNextPart();
+            if (nextPart && isReading) {
+                readText(nextPart.text, nextPart.id);
+            } else {
+                // Đã đọc hết sách
+                if (isReading) {
+                    displayMessage("Đã đọc hết Chương I. Tự động dừng.", 'success');
+                }
+                stopReading();
+            }
+        }
+
+        // --- TTS CONTROLS ---
+
+        function toggleReading() {
+            if (isReading) {
+                pauseReading();
+            } else {
+                startReading();
+            }
+        }
+
+        function startReading() {
+            if (!readingQueue.length || currentParagraphIndex >= readingQueue.length) {
+                initializeReadingQueue();
+            }
+
+            if (!isReading) {
+                isReading = true;
+                isPaused = false;
+                readNextPart();
+                displayMessage("Bắt đầu/Tiếp tục đọc.", 'info');
+            }
+        }
+
+        function pauseReading() {
+            if (currentAudio) {
+                currentAudio.pause();
+            }
+            isReading = false;
+            isPaused = true;
+            updateReadingState(false, false);
+            displayMessage("Đã tạm dừng đọc.", 'info');
+        }
+
+        function stopReading() {
+            if (currentAudio) {
+                currentAudio.pause();
+                URL.revokeObjectURL(currentAudio.src);
+                currentAudio = null;
+            }
+
+            isReading = false;
+            isPaused = false;
+            currentParagraphIndex = 0;
+            updateReadingState(false, false);
+            updateHighlight(null, true); // Xóa highlight
+            displayMessage("Đã dừng đọc và reset vị trí.", 'info');
+        }
+
+
+        // --- UI & UTILITY FUNCTIONS ---
+
+        function displayMessage(message, type = 'info') {
+            const box = document.getElementById('message-box');
+            box.textContent = message;
+            box.classList.remove('bg-red-100', 'bg-green-100', 'bg-blue-100', 'text-red-700', 'text-green-700', 'text-blue-700', 'border-red-400', 'border-green-400', 'border-blue-400', 'hidden');
+            
+            let bgColor, textColor, borderColor;
+            if (type === 'error') {
+                bgColor = 'bg-red-100'; textColor = 'text-red-700'; borderColor = 'border-red-400';
+            } else if (type === 'success') {
+                bgColor = 'bg-green-100'; textColor = 'text-green-700'; borderColor = 'border-green-400';
+            } else { // info
+                bgColor = 'bg-blue-100'; textColor = 'text-blue-700'; borderColor = 'border-blue-400';
+            }
+
+            box.className = `fixed top-20 right-4 p-3 ${bgColor} border ${borderColor} ${textColor} rounded-lg shadow-xl z-50 transition-all duration-300`;
+            
+            // Tự động ẩn sau 5 giây
+            setTimeout(() => {
+                box.classList.add('hidden');
+            }, 5000);
+        }
+
+        function applySettings() {
+            const savedTheme = localStorage.getItem('ebookTheme') || 'sepia';
+            const savedFontSize = parseFloat(localStorage.getItem('ebookFontSize')) || 18;
+            const savedFontFamily = localStorage.getItem('ebookFontFamily') || 'serif';
+            
+            setTheme(savedTheme);
+            setFontFamily(savedFontFamily);
+            document.documentElement.style.setProperty('--base-font-size', `${savedFontSize}px`);
+            currentFontSize = savedFontSize;
+        }
+        
+        // Script mở/đóng menu Mục lục 
+        function toggleDropdown() {
+            document.getElementById('dropdownMenu').classList.toggle('hidden');
+        }
+        window.onclick = function(e) {
+            if (!e.target.matches('#dropdownButton')) {
+                const menu = document.getElementById('dropdownMenu');
+                if (!menu.classList.contains('hidden')) menu.classList.add('hidden');
+            }
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener("DOMContentLoaded", () => {
+            applySettings();
+            populateVoiceSelect(); // Khởi tạo danh sách giọng đọc
+            initializeReadingQueue(); // Khởi tạo queue đọc
+
+            // --- Toggle Menu Theme/Font ---
+            const menuBtn = document.getElementById("menu-toggle-btn");
+            const readerTools = document.getElementById("reader-tools");
+
+            menuBtn.addEventListener("click", () => {
+                readerTools.classList.toggle("hidden");
+            });
+
+            // --- Toggle Sidebar / TOC ---
+            const sidebar = document.getElementById("sidebar");
+            const toggleBtn = document.getElementById("toggleSidebar");
+            const closeBtn = document.getElementById("closeSidebar");
+            const tocList = document.getElementById("tocList");
+            const headers = Array.from(document.querySelectorAll("#main-content h1, h2, h3"))
+  .filter(h => h.textContent.trim().length > 0 &&!h.closest("p"));
+
+           
+            // Xử lý cuộn trang cho nút cuộn lên đầu
+            window.addEventListener('scroll', handleScroll);
+
+            // --- Bật / tắt nhạc ---
+            const music = document.getElementById("bgMusic");
+            const btn = document.getElementById("musicBtn");
+            let isPlaying = false;
+
+            btn.addEventListener("click", () => {
+                if (isPlaying) {
+                    music.pause();
+                    btn.textContent = "🔇"; // Hiện biểu tượng tắt
+                } else {
+                    music.play();
+                    btn.textContent = "🎵"; // Hiện biểu tượng nốt nhạc
+                }
+                isPlaying =!isPlaying;
+            });
+        });
+        // =========================
+// AUTO NEXT CHAPTER BUTTON
+// =========================
+
+document.getElementById("nextChapterBtn")?.addEventListener("click", () => {
+
+    // Lấy toàn bộ link chương
+    const links = Array.from(document.querySelectorAll(".chapter-link"));
+
+    // URL hiện tại, decode & lowercase
+    const currentUrl = decodeURIComponent(window.location.href.toLowerCase());
+
+    // Tìm index chương hiện tại
+    let currentIndex = links.findIndex(link => {
+        const href = link.getAttribute("href")?.toLowerCase();
+        return currentUrl.endsWith(href);
+    });
+
+    // Nếu không tìm thấy → fallback kiểu includes
+    if (currentIndex === -1) {
+        currentIndex = links.findIndex(link => {
+            const href = link.getAttribute("href")?.toLowerCase();
+            return currentUrl.includes(href);
+        });
+    }
+
+    // Debug mạnh (xem trong console F12)
+    console.log("Current URL:", currentUrl);
+    console.log("Matched index:", currentIndex);
+
+    // Nếu tồn tại chương sau
+    if (currentIndex >= 0 && links[currentIndex + 1]) {
+
+        // ✅ lưu trạng thái người đọc
+        if (typeof saveReaderState === "function") {
+            saveReaderState();
+        }
+
+        window.location.href = links[currentIndex + 1].getAttribute("href");
+    } 
+    else {
+        alert("Bạn đang ở chương cuối hoặc không tìm được chương hiện tại.");
+    }
+
+});
+
+    </script>
+</body>
+</html>

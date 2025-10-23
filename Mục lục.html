@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh Sách Chương</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f8f8f8;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            padding: 32px 28px 28px 28px;
+        }
+        h2 {
+            font-size: 24px;
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 8px;
+            letter-spacing: 1px;
+        }
+        .chapter-list {
+            display: flex;
+            justify-content: flex-start;
+            gap: 80px;
+        }
+        .chapter-col {
+            flex: 1 1 0;
+        }
+        .chapter-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .chapter-col li {
+            font-size: 17px;
+            color: #222;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        .chapter-col li:before {
+            content: "✹";
+            color: #6c757d;
+            font-size: 15px;
+            margin-right: 8px;
+        }
+        @media (max-width: 700px) {
+            .chapter-list {
+                flex-direction: column;
+                gap: 0;
+            }
+            .chapter-col {
+                margin-bottom: 18px;
+            }
+        }
+        .logo a {
+  color: rgb(15, 2, 82);          
+  text-decoration: none;  /* bỏ gạch chân */
+  font-weight: bold;
+}
+
+.logo a:visited {
+  color: rgb(15, 2, 82);
+  text-decoration: none;  /* bỏ gạch chân khi đã click */
+}
+
+.logo a:hover {
+  color: rgb(15, 2, 82);           
+  text-decoration: none;  /* bỏ gạch chân khi hover */
+}
+
+.logo a:active {
+  color: rgb(15, 2, 82);
+  text-decoration: none;  /* bỏ gạch chân khi nhấn */
+}
+.navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #1e40af; /* Xanh dương */
+      padding: 10px 30px;
+      color: white;
+    }
+
+    /* Logo bên trái */
+    .navbar .logo {
+      font-size: 20px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: white;
+    }
+
+    /* Các mục menu giữa */
+    .navbar .menu {
+      display: flex;
+      gap: 30px;
+    }
+
+    .navbar .menu a {
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.3s;
+    }
+
+    .navbar .menu a:hover {
+      opacity: 0.8;
+    }
+
+    /* Ô tìm kiếm bên phải */
+    .navbar .search-box {
+      display: flex;
+      align-items: center;
+      background-color: white;
+      border-radius: 25px;
+      padding: 5px 12px;
+    }
+
+    .navbar .search-box input {
+      border: none;
+      outline: none;
+      padding: 5px;
+      border-radius: 25px;
+      font-size: 14px;
+    }
+
+    .navbar .search-box i {
+      color: gray;
+    }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+    <!-- Logo -->
+    <a href="Trang chủ.html" class="logo">
+      <i class="fa-solid fa-book-open"></i> Flipflop
+    </a>
+
+    <!-- Menu -->
+    <div class="menu">
+      <a href="#"><i class="fa-solid fa-list"></i> Danh sách</a>
+      <a href="#"><i class="fa-solid fa-table-cells-large"></i> Phân loại theo Chương</a>
+      <a href="#"><i class="fa-solid fa-gear"></i> Tùy chỉnh</a>
+      <a href="#"><i class="fa-regular fa-envelope"></i> Hòm thư góp ý</a>
+    </div>
+
+   
+  </div>
+
+    <div class="container">
+        <h2>DANH SÁCH CHƯƠNG</h2>
+        <div class="chapter-list">
+            <div class="chapter-col">
+                <ul>
+                  <h3>THÁNG MƯỜI</h3>
+                    <li class="logo"><a href="Ngày khai trường.html">Ngày khai trường</a></li>
+                    <li class="logo"><a href="Thầy giáo mới.html">Thầy giáo mới</a></li>
+                    <li class="logo"><a href="Một tai nạn.html">Một tai nạn</a></li>
+                    <li class="logo"><a href="Cậu bé miền Nam.html">Cậu bé miền Nam</a></li>
+                    <li class="logo"><a href="Các bạn học của tôi.html">Các bạn học của tôi</a></li>
+                    
+                    
+                </ul>
+            </div>
+            <div class="chapter-col">
+                <ul>
+                  <H3>THÁNG MƯỜI MỘT</H3>
+                    <li class="logo"><a href="Cậu bé nạo ống khói.html">Cậu bé nạo ống khói</a></li>
+                    <li class="logo"><a href="Bạn Garrone của tôi.html">Bạn Garrone của tôi</a></li>
+                    <li class="logo"><a href="Bác bán than với ông quý tộc.html">Bác bán than với ông quý tộc</a></li>
+                    <li class="logo"><a href="Mẹ tôi (thư của bố).html">Mẹ tôi (thư của bố)</a></li>
+                    <li class="logo"><a href="Cô giáo của em trai tôi.html">Cô giáo của em trai tôi</a></li>
+                    
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
